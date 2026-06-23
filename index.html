@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dee's Cafe — Lawspet, Puducherry</title>
+<meta name="description" content="Dee's Cafe — Lawspet's neighbourhood cafe on Airport Road. Filter coffee, smashed burgers, hand-shaken mojitos and thick shakes. Open daily 1pm–10pm.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@500;600&family=Work+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#16110f;
+    --ink-soft:#241c19;
+    --paper:#f6f1e6;
+    --paper-dim:#ece4d3;
+    --red:#c81e2c;
+    --red-deep:#7c1119;
+    --line:#3a2e29;
+    --line-soft:#d9cdb6;
+    --veg:#2f7d4f;
+    --nonveg:#a3231c;
+    --shadow: 0 18px 40px rgba(22,17,15,0.18);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Work Sans', sans-serif;
+    font-size:16px;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  img,svg{display:block;max-width:100%;}
+  a{color:inherit;text-decoration:none;}
+  ul{margin:0;padding:0;list-style:none;}
+  h1,h2,h3{margin:0;}
+  .display{
+    font-family:'Anton', sans-serif;
+    font-weight:400;
+    text-transform:uppercase;
+    letter-spacing:0.01em;
+    line-height:0.92;
+  }
+  .mono{
+    font-family:'IBM Plex Mono', monospace;
+    text-transform:uppercase;
+    letter-spacing:0.14em;
+    font-weight:600;
+  }
+  .wrap{
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 28px;
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.22em;
+    text-transform:uppercase;
+    font-weight:600;
+    color:var(--red);
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:22px;height:2px;background:var(--red);display:inline-block;
+  }
+  :focus-visible{
+    outline:3px solid var(--red);
+    outline-offset:3px;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; scroll-behavior:auto !important;}
+  }
+
+  /* ===== NAV ===== */
+  .nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(22,17,15,0.96);
+    border-bottom:1px solid #000;
+    backdrop-filter:blur(6px);
+  }
+  .nav-inner{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:16px 28px;
+    max-width:1180px;margin:0 auto;
+  }
+  .nav-mark{
+    display:flex;align-items:center;gap:10px;
+    color:var(--paper);
+  }
+  .nav-mark .display{font-size:24px;color:var(--paper);}
+  .nav-mark .dot{color:var(--red);}
+  .nav-links{display:flex;align-items:center;gap:32px;}
+  .nav-links a{
+    color:#d8cdbb;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    font-weight:600;
+    transition:color .15s ease;
+    padding:6px 0;
+    border-bottom:1px solid transparent;
+  }
+  .nav-links a:hover{color:var(--paper); border-bottom-color:var(--red);}
+  .nav-cta{
+    background:var(--red);
+    color:var(--paper) !important;
+    padding:10px 18px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.12em;
+    font-weight:600;
+    border:1px solid var(--red);
+    white-space:nowrap;
+  }
+  .nav-cta:hover{background:var(--red-deep); border-color:var(--red-deep);}
+  .nav-toggle{display:none;}
+
+  /* ===== HERO ===== */
+  .hero{
+    background:var(--ink);
+    color:var(--paper);
+    position:relative;
+    overflow:hidden;
+    border-bottom:8px solid var(--red);
+  }
+  .hero::before{
+    content:"";
+    position:absolute; inset:0;
+    background-image:
+      radial-gradient(circle at 18% 20%, rgba(200,30,44,0.16), transparent 45%),
+      radial-gradient(circle at 85% 75%, rgba(200,30,44,0.12), transparent 50%);
+    pointer-events:none;
+  }
+  .ticker{
+    border-bottom:1px solid var(--line);
+    overflow:hidden;
+    white-space:nowrap;
+    background:var(--ink-soft);
+  }
+  .ticker-track{
+    display:inline-flex;
+    gap:0;
+    animation:tickerMove 32s linear infinite;
+    padding:10px 0;
+  }
+  @keyframes tickerMove{
+    from{transform:translateX(0);}
+    to{transform:translateX(-50%);}
+  }
+  .ticker span{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:#b7ab98;
+    padding:0 18px;
+    display:inline-flex;
+    align-items:center;
+    gap:18px;
+  }
+  .ticker span::after{content:"✦"; color:var(--red);}
+
+  .hero-grid{
+    position:relative;
+    display:grid;
+    grid-template-columns:1.1fr 0.9fr;
+    gap:48px;
+    align-items:center;
+    padding:72px 28px 64px;
+    max-width:1180px;
+    margin:0 auto;
+  }
+  .hero-copy .eyebrow{color:#e7a6ab;}
+  .hero-copy .eyebrow::before{background:#e7a6ab;}
+  .hero-title{
+    font-size:clamp(48px, 7vw, 92px);
+    margin:18px 0 22px;
+    color:var(--paper);
+  }
+  .hero-title em{
+    font-style:normal;
+    color:var(--red);
+    -webkit-text-stroke:2px var(--paper);
+  }
+  .hero-sub{
+    font-size:18px;
+    color:#cdc2b1;
+    max-width:46ch;
+    margin-bottom:32px;
+  }
+  .hero-actions{
+    display:flex;
+    gap:14px;
+    flex-wrap:wrap;
+    margin-bottom:40px;
+  }
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:14px 26px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    font-weight:600;
+    border:1.5px solid var(--paper);
+    transition:transform .15s ease, background .15s ease, color .15s ease;
+  }
+  .btn-solid{background:var(--red); border-color:var(--red); color:var(--paper);}
+  .btn-solid:hover{transform:translateY(-2px); background:var(--red-deep); border-color:var(--red-deep);}
+  .btn-outline{background:transparent; color:var(--paper);}
+  .btn-outline:hover{transform:translateY(-2px); background:var(--paper); color:var(--ink);}
+
+  .hero-chips{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+    max-width:520px;
+  }
+  .chip{
+    background:var(--ink);
+    padding:16px 14px;
+  }
+  .chip .mono{font-size:10px;color:#9a8d7a;}
+  .chip strong{
+    display:block;
+    font-family:'Anton', sans-serif;
+    font-size:19px;
+    text-transform:uppercase;
+    margin-top:6px;
+    color:var(--paper);
+    line-height:1.1;
+  }
+  .chip strong.accent{color:var(--red);}
+
+  /* hero art */
+  .hero-art{
+    position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .signboard{
+    background:var(--paper);
+    border:3px solid var(--ink);
+    box-shadow: 14px 14px 0 var(--red);
+    padding:34px 30px;
+    width:100%;
+    max-width:420px;
+    position:relative;
+    transform:rotate(-2deg);
+  }
+  .signboard .mono{color:var(--red-deep); font-size:11px;}
+  .signboard h3{
+    font-family:'Anton', sans-serif;
+    font-size:30px;
+    text-transform:uppercase;
+    color:var(--ink);
+    margin:10px 0 16px;
+  }
+  .signboard svg{margin:0 auto 14px;}
+  .signboard .price-note{
+    font-size:13px;
+    color:#5c4f43;
+    border-top:1px dashed #b9ab93;
+    padding-top:12px;
+    margin-top:6px;
+  }
+  .pin{
+    position:absolute;
+    width:16px;height:16px;
+    background:var(--red);
+    border-radius:50%;
+    box-shadow:0 0 0 3px var(--ink);
+  }
+  .pin-tl{top:-8px;left:-8px;}
+  .pin-br{bottom:-8px;right:-8px;}
+
+  /* ===== SECTION COMMON ===== */
+  section{padding:96px 0;}
+  .section-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    gap:40px;
+    margin-bottom:52px;
+    flex-wrap:wrap;
+  }
+  .section-title{
+    font-size:clamp(36px,4.4vw,58px);
+    margin-top:14px;
+  }
+  .section-title .strike{
+    color:var(--red);
+  }
+  .section-note{
+    max-width:34ch;
+    color:#574b40;
+    font-size:15px;
+  }
+
+  /* ===== STORY ===== */
+  .story{background:var(--paper);}
+  .story-grid{
+    display:grid;
+    grid-template-columns:1.05fr 0.95fr;
+    gap:60px;
+    align-items:start;
+  }
+  .story-text p{
+    font-size:17px;
+    color:#3a2e26;
+    max-width:54ch;
+    margin:0 0 18px;
+  }
+  .story-text p:first-of-type{
+    font-size:21px;
+    color:var(--ink);
+    font-weight:500;
+  }
+  .stat-row{
+    display:flex;
+    gap:0;
+    margin-top:34px;
+    border-top:1px solid var(--line-soft);
+  }
+  .stat{
+    flex:1;
+    padding:22px 18px 0;
+    border-right:1px solid var(--line-soft);
+  }
+  .stat:last-child{border-right:none;}
+  .stat strong{
+    display:block;
+    font-family:'Anton', sans-serif;
+    font-size:38px;
+    color:var(--red);
+    line-height:1;
+  }
+  .stat span{
+    display:block;
+    margin-top:8px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:#6b5e51;
+  }
+  .feature-card{
+    background:var(--ink);
+    color:var(--paper);
+    padding:34px;
+    position:relative;
+  }
+  .feature-card::before{
+    content:"";
+    position:absolute; inset:10px;
+    border:1px solid #3a2e29;
+    pointer-events:none;
+  }
+  .feature-list{display:grid; gap:22px; margin-top:22px;}
+  .feature-item{display:flex; gap:16px; align-items:flex-start;}
+  .feature-item svg{flex:none; width:30px; height:30px; color:var(--red);}
+  .feature-item h4{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    margin:0 0 4px;
+    color:var(--paper);
+  }
+  .feature-item p{margin:0; font-size:14px; color:#b9ac99;}
+
+  /* ===== MENU ===== */
+  .menu{background:var(--ink); color:var(--paper); position:relative;}
+  .menu .eyebrow{color:#e7a6ab;}
+  .menu .eyebrow::before{background:#e7a6ab;}
+  .menu .section-note{color:#b9ac99;}
+  .menu-tabs{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-bottom:8px;
+  }
+  .menu-tab{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    font-weight:600;
+    padding:12px 20px;
+    border:1.5px solid var(--line);
+    background:transparent;
+    color:#cdc2b1;
+    cursor:pointer;
+    transition:all .15s ease;
+  }
+  .menu-tab:hover{border-color:#7a6c5a; color:var(--paper);}
+  .menu-tab.active{
+    background:var(--red);
+    border-color:var(--red);
+    color:var(--paper);
+  }
+  .menu-legend{
+    display:flex; gap:22px; margin:26px 0 8px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:#9a8d7a;
+  }
+  .legend-dot{
+    display:inline-flex; align-items:center; gap:8px;
+  }
+  .legend-dot i{
+    width:10px;height:10px;display:inline-block;border-radius:2px;
+  }
+  .legend-dot i.veg{background:var(--veg);}
+  .legend-dot i.nonveg{background:var(--nonveg);}
+
+  .menu-groups{margin-top:30px; display:grid; gap:54px;}
+  .menu-group-head{
+    display:flex; align-items:baseline; gap:16px;
+    border-bottom:1px solid var(--line);
+    padding-bottom:14px;
+    margin-bottom:24px;
+  }
+  .menu-group-head h3{
+    font-family:'Anton', sans-serif;
+    font-size:26px;
+    text-transform:uppercase;
+    color:var(--paper);
+  }
+  .menu-group-head .count{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    color:#8a7c69;
+    letter-spacing:0.1em;
+  }
+  .menu-items{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    column-gap:48px;
+  }
+  .menu-item{
+    padding:16px 0;
+    border-bottom:1px dashed #3a2e29;
+    display:flex;
+    gap:14px;
+    align-items:flex-start;
+  }
+  .menu-item .veg-dot{
+    margin-top:6px;
+    width:11px;height:11px;
+    border:1.5px solid var(--veg);
+    border-radius:2px;
+    flex:none;
+    position:relative;
+  }
+  .menu-item .veg-dot::after{
+    content:"";
+    position:absolute; inset:2px;
+    background:var(--veg); border-radius:50%;
+  }
+  .menu-item .veg-dot.nonveg{border-color:var(--nonveg);}
+  .menu-item .veg-dot.nonveg::after{background:var(--nonveg); border-radius:50%;}
+  .menu-item-text h4{
+    font-family:'Work Sans', sans-serif;
+    font-size:16.5px;
+    font-weight:600;
+    color:var(--paper);
+    margin:0 0 4px;
+  }
+  .menu-item-text p{
+    margin:0;
+    font-size:13.5px;
+    color:#9a8d7a;
+    line-height:1.45;
+  }
+  .menu-foot-note{
+    margin-top:10px;
+    font-size:13px;
+    color:#8a7c69;
+    border-left:2px solid var(--red);
+    padding-left:14px;
+  }
+
+  /* ===== REVIEWS ===== */
+  .reviews{background:var(--paper);}
+  .review-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:1px;
+    background:var(--line-soft);
+    border:1px solid var(--line-soft);
+  }
+  .review-card{
+    background:var(--paper);
+    padding:34px 28px;
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+  }
+  .review-stars{color:var(--red); font-size:14px; letter-spacing:3px;}
+  .review-quote{
+    font-size:18px;
+    line-height:1.5;
+    color:var(--ink);
+  }
+  .review-quote::before{content:"“"; color:var(--red); font-family:'Anton',sans-serif; font-size:22px;}
+
+  /* ===== VISIT ===== */
+  .visit{background:var(--ink); color:var(--paper);}
+  .visit .eyebrow{color:#e7a6ab;}
+  .visit .eyebrow::before{background:#e7a6ab;}
+  .visit-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:60px;
+    align-items:center;
+  }
+  .ticket{
+    background:var(--paper);
+    color:var(--ink);
+    padding:0;
+    position:relative;
+    box-shadow:var(--shadow);
+  }
+  .ticket-top{
+    padding:30px 30px 24px;
+    border-bottom:2px dashed #c7b99e;
+    position:relative;
+  }
+  .ticket-top::before,.ticket-top::after{
+    content:"";
+    position:absolute;
+    bottom:-11px;
+    width:22px;height:22px;
+    background:var(--ink);
+    border-radius:50%;
+  }
+  .ticket-top::before{left:-11px;}
+  .ticket-top::after{right:-11px;}
+  .ticket-top .mono{color:var(--red-deep); font-size:11px;}
+  .ticket-top h3{
+    font-family:'Anton', sans-serif;
+    font-size:26px;
+    text-transform:uppercase;
+    margin-top:8px;
+  }
+  .ticket-rows{padding:26px 30px 30px;}
+  .ticket-row{
+    display:flex;
+    justify-content:space-between;
+    gap:20px;
+    padding:14px 0;
+    border-bottom:1px solid #e3d8c2;
+  }
+  .ticket-row:last-child{border-bottom:none;}
+  .ticket-row .mono{font-size:11px; color:#8a7c69;}
+  .ticket-row strong{
+    display:block;
+    font-size:16px;
+    margin-top:4px;
+    font-weight:600;
+    color:var(--ink);
+  }
+  .ticket-row a.directions{
+    align-self:center;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:var(--red-deep);
+    font-weight:600;
+    border-bottom:1.5px solid var(--red-deep);
+    white-space:nowrap;
+  }
+  .visit-copy h2{margin-bottom:18px;}
+  .visit-copy p{color:#cdc2b1; max-width:42ch; margin-bottom:30px; font-size:16px;}
+  .open-badge{
+    display:inline-flex;
+    align-items:center;
+    gap:12px;
+    background:var(--red);
+    padding:12px 20px;
+    margin-bottom:30px;
+  }
+  .open-badge .pulse{
+    width:9px;height:9px;border-radius:50%;
+    background:var(--paper);
+    animation:pulse 1.6s ease-in-out infinite;
+  }
+  @keyframes pulse{
+    0%,100%{opacity:1; transform:scale(1);}
+    50%{opacity:0.4; transform:scale(0.7);}
+  }
+  .open-badge span{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--paper);
+    font-weight:600;
+  }
+
+  /* ===== FOOTER ===== */
+  footer{
+    background:#0e0a09;
+    color:#8a7c69;
+    padding:48px 0 32px;
+    border-top:1px solid var(--line);
+  }
+  .footer-inner{
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:18px;
+  }
+  .footer-inner .display{color:var(--paper); font-size:22px;}
+  .footer-links{display:flex; gap:24px; font-family:'IBM Plex Mono', monospace; font-size:11px; letter-spacing:0.1em; text-transform:uppercase;}
+  .footer-links a:hover{color:var(--paper);}
+  .footer-bottom{
+    margin-top:30px; padding-top:20px; border-top:1px solid var(--line);
+    font-family:'IBM Plex Mono', monospace; font-size:11px; letter-spacing:0.06em;
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width:980px){
+    .hero-grid{grid-template-columns:1fr; padding-top:48px;}
+    .hero-art{order:-1; margin-bottom:8px;}
+    .signboard{max-width:340px; margin:0 auto;}
+    .story-grid{grid-template-columns:1fr;}
+    .visit-grid{grid-template-columns:1fr;}
+    .review-grid{grid-template-columns:1fr;}
+    .menu-items{grid-template-columns:1fr;}
+  }
+  @media (max-width:760px){
+    .nav-links{display:none;}
+    .hero-chips{grid-template-columns:1fr 1fr;}
+    .section-head{flex-direction:column; align-items:flex-start;}
+    .stat-row{flex-wrap:wrap;}
+    .stat{flex:1 1 50%; border-right:none; border-bottom:1px solid var(--line-soft); padding-bottom:18px; margin-bottom:4px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== NAV ===== -->
+<header class="nav">
+  <div class="nav-inner">
+    <a href="#top" class="nav-mark">
+      <span class="display">Dee's<span class="dot">.</span></span>
+    </a>
+    <nav class="nav-links">
+      <a href="#story">Story</a>
+      <a href="#menu">Menu</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#visit">Visit</a>
+    </nav>
+    <a class="nav-cta" href="tel:+918056643923">Call Us</a>
+  </div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="top" style="padding:0;">
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>Filter Coffee</span><span>Smash Burgers</span><span>14 Mojito Flavours</span><span>Cheesy Fries</span><span>Thick Shakes</span><span>Bombay Wraps</span>
+      <span>Filter Coffee</span><span>Smash Burgers</span><span>14 Mojito Flavours</span><span>Cheesy Fries</span><span>Thick Shakes</span><span>Bombay Wraps</span>
+    </div>
+  </div>
+
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">Lawspet's own cafe</p>
+      <h1 class="hero-title display">Pull up a <em>red</em><br>booth & stay a while.</h1>
+      <p class="hero-sub">A black-and-red corner on Airport Road serving South Indian filter coffee, hand-smashed burgers and a mojito list that's a little too long for its own good.</p>
+      <div class="hero-actions">
+        <a href="#menu" class="btn btn-solid">See the full menu</a>
+        <a href="#visit" class="btn btn-outline">Find us</a>
+      </div>
+      <div class="hero-chips">
+        <div class="chip">
+          <span class="mono">Today</span>
+          <strong class="accent" id="open-status">Open 1–10pm</strong>
+        </div>
+        <div class="chip">
+          <span class="mono">Where</span>
+          <strong>Lawspet, Pondy</strong>
+        </div>
+        <div class="chip">
+          <span class="mono">Vibe</span>
+          <strong>Cozy &amp; Easy</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-art">
+      <div class="signboard">
+        <span class="pin pin-tl" aria-hidden="true"></span>
+        <span class="pin pin-br" aria-hidden="true"></span>
+        <p class="mono">On the menu board</p>
+        <h3>Today's Special</h3>
+        <svg width="220" height="150" viewBox="0 0 220 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- burger -->
+          <ellipse cx="62" cy="118" rx="46" ry="9" fill="#16110f" opacity="0.12"/>
+          <path d="M20 78c0-12 19-21 42-21s42 9 42 21H20z" fill="#c81e2c"/>
+          <rect x="16" y="78" width="92" height="9" rx="4.5" fill="#16110f"/>
+          <path d="M18 91c2 5 6 7 10 7h76c4 0 8-2 10-7H18z" fill="#16110f"/>
+          <rect x="20" y="100" width="84" height="8" rx="4" fill="#c81e2c"/>
+          <path d="M16 110c4 9 12 14 22 14h44c10 0 18-5 22-14H16z" fill="#16110f"/>
+          <!-- cup -->
+          <path d="M150 60h44l-6 56c-1 8-8 14-16 14h-0c-8 0-15-6-16-14l-6-56z" fill="#16110f"/>
+          <rect x="146" y="52" width="52" height="11" rx="5.5" fill="#c81e2c"/>
+          <path d="M194 64c10-2 18 4 18 12s-8 13-17 12" stroke="#16110f" stroke-width="5" fill="none"/>
+          <path d="M160 50c2-8-4-10-2-18M174 50c2-8-4-10-2-18M188 50c2-8-4-10-2-18" stroke="#c81e2c" stroke-width="3.5" stroke-linecap="round"/>
+        </svg>
+        <p class="price-note">Ask the counter for today's prices — they shift with the season.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== STORY ===== -->
+<section class="story" id="story">
+  <div class="wrap">
+    <div class="story-grid">
+      <div class="story-text">
+        <p class="eyebrow">Our story</p>
+        <h2 class="display section-title">A neighbourhood<br>kind of <span class="strike">place.</span></h2>
+        <p>Dee's opened on Airport Road with one idea: Lawspet deserved a cafe of its own — not a chain outpost, a place to actually belong to.</p>
+        <p>We brew filter coffee the slow South Indian way, hand-shake every mojito to order, and smash our patties fresh on the grill. Nothing on the menu is trying too hard — it's just food we'd want to eat ourselves, served at a price that doesn't make you think twice about a second round.</p>
+        <p>Drop in after class, linger over conversation, split a plate of cheesy fries with friends. The booth's red, the coffee's hot, and there's always room for one more chair.</p>
+        <div class="stat-row">
+          <div class="stat"><strong>90+</strong><span>Menu Items</span></div>
+          <div class="stat"><strong>14</strong><span>Mojito Flavours</span></div>
+          <div class="stat"><strong>1pm</strong><span>Doors Open</span></div>
+        </div>
+      </div>
+
+      <div class="feature-card">
+        <p class="eyebrow" style="color:#e7a6ab;">Why people stay</p>
+        <h3 class="display" style="font-size:26px;color:var(--paper);margin-top:12px;">What Lawspet keeps<br>coming back for.</h3>
+        <div class="feature-list">
+          <div class="feature-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9h13a3 3 0 0 1 0 6H3z"/><path d="M3 9v9"/><path d="M16 9c2-1 5-1 5 2s-3 3-5 2"/><path d="M6 4c0 1.5 1 1.5 1 3M10 4c0 1.5 1 1.5 1 3"/></svg>
+            <div><h4>Filter coffee, done properly</h4><p>Strong, frothy and unmistakably South Indian — brewed fresh through the day.</p></div>
+          </div>
+          <div class="feature-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M8 12c1-3 3-4 4-1s3 2 4-1"/></svg>
+            <div><h4>14 mojitos and counting</h4><p>From lime &amp; mint to blue curaçao — a fizzy line-up built for a long sit-down.</p></div>
+          </div>
+          <div class="feature-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="10" width="16" height="9" rx="1.5"/><path d="M4 10c0-4 3-6 8-6s8 2 8 6"/></svg>
+            <div><h4>Hand-smashed, not frozen</h4><p>Patties grilled to order, wraps rolled fresh — every plate made when you ask for it.</p></div>
+          </div>
+          <div class="feature-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 21V8l8-5 8 5v13"/><path d="M9 21v-7h6v7"/></svg>
+            <div><h4>The only cafe in Lawspet</h4><p>Easy parking, an easy seat, and no long drive needed to grab a good plate.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== MENU ===== -->
+<section class="menu" id="menu">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">The full spread</p>
+        <h2 class="display section-title">Eat &amp; drink<br>all of <span class="strike">it.</span></h2>
+      </div>
+      <p class="section-note">A rotating mix of comfort classics and house specials. Prices change with the season — ask the counter when you're in.</p>
+    </div>
+
+    <div class="menu-tabs" id="menu-tabs" role="tablist"></div>
+    <div class="menu-legend">
+      <span class="legend-dot"><i class="veg"></i>Vegetarian</span>
+      <span class="legend-dot"><i class="nonveg"></i>Non-vegetarian</span>
+    </div>
+
+    <div class="menu-groups" id="menu-groups"></div>
+    <p class="menu-foot-note">Looking for combos? Try Dee's One Meal — a club sandwich, wrap, momo or smash burger paired with fries and a mojito.</p>
+  </div>
+</section>
+
+<!-- ===== REVIEWS ===== -->
+<section class="reviews" id="reviews">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Word of mouth</p>
+        <h2 class="display section-title">What guests<br>are <span class="strike">saying.</span></h2>
+      </div>
+    </div>
+    <div class="review-grid">
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-quote">The only cafe located in the Lawspet area, serving good food at an affordable price.</p>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-quote">A lovely cafe with a cozy atmosphere and genuinely great service.</p>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-quote">From the décor to the background music, everything adds to a relaxing vibe.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== VISIT ===== -->
+<section class="visit" id="visit">
+  <div class="wrap">
+    <div class="visit-grid">
+      <div class="visit-copy">
+        <p class="eyebrow">Come over</p>
+        <h2 class="display section-title">Pull up a<br>red <span class="strike">booth.</span></h2>
+        <p>We're tucked into Airport Road in Rajaji Nagar — walk in, grab a seat, and we'll bring the menu around.</p>
+        <div class="open-badge">
+          <span class="pulse" aria-hidden="true"></span>
+          <span id="open-badge-text">Open Today · 1 PM – 10 PM</span>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-solid" href="tel:+918056643923">Call to reserve</a>
+          <a class="btn btn-outline" href="https://www.google.com/maps/dir/?api=1&destination=78+Airport+Road%2C+Rajaji+Nagar%2C+Lawspet%2C+Puducherry%2C+605008" target="_blank" rel="noopener">Get directions</a>
+        </div>
+      </div>
+
+      <div class="ticket">
+        <div class="ticket-top">
+          <span class="mono">Dee's Cafe · Order Ticket</span>
+          <h3>Visit Details</h3>
+        </div>
+        <div class="ticket-rows">
+          <div class="ticket-row">
+            <div>
+              <span class="mono">Address</span>
+              <strong>78, Airport Road, Rajaji Nagar,<br>Lawspet, Puducherry — 605008</strong>
+            </div>
+            <a class="directions" href="https://www.google.com/maps/dir/?api=1&destination=78+Airport+Road%2C+Rajaji+Nagar%2C+Lawspet%2C+Puducherry%2C+605008" target="_blank" rel="noopener">MAP →</a>
+          </div>
+          <div class="ticket-row">
+            <div>
+              <span class="mono">Hours</span>
+              <strong>Every day · 1 PM – 10 PM</strong>
+            </div>
+          </div>
+          <div class="ticket-row">
+            <div>
+              <span class="mono">Phone</span>
+              <strong>080566 43923</strong>
+            </div>
+            <a class="directions" href="tel:+918056643923">CALL →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="wrap">
+    <div class="footer-inner">
+      <span class="display">Dee's.</span>
+      <div class="footer-links">
+        <a href="#story">Story</a>
+        <a href="#menu">Menu</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#visit">Visit</a>
+        <a href="tel:+918056643923">080566 43923</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Dee's Cafe, Lawspet, Puducherry</span>
+      <span>Open 1pm – 10pm, daily</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ===================== MENU DATA ===================== */
+const MENU = {
+  drinks: {
+    label: "Drinks",
+    groups: [
+      {
+        name: "Hot Beverages",
+        items: [
+          {n:"Filter Coffee", d:"Strong and truly South Indian.", veg:true},
+          {n:"Chocolate Coffee", d:"Bold coffee infused with rich chocolate, satisfying in every sip.", veg:true},
+          {n:"Classic Hot Chocolate", d:"A warm, comforting cup of creamy hot chocolate.", veg:true},
+          {n:"Mexican Hot Chocolate", d:"Chocolate with a spicy cinnamon kick.", veg:true},
+          {n:"Classic Brews", d:"", veg:true},
+          {n:"Classic Tea", d:"", veg:true},
+          {n:"Malt Drinks", d:"", veg:true},
+        ]
+      },
+      {
+        name: "Classic Shakes",
+        items: [
+          {n:"Chocolate Shake", d:"Simple, creamy & refreshing.", veg:true},
+          {n:"Vanilla Shake", d:"Simple, creamy & refreshing.", veg:true},
+          {n:"Strawberry Shake", d:"Simple, creamy & refreshing.", veg:true},
+          {n:"Mango Shake", d:"Simple, creamy & refreshing.", veg:true},
+          {n:"Butterscotch Shake", d:"Simple, creamy & refreshing.", veg:true},
+          {n:"Blackcurrant Shake", d:"Simple, creamy & refreshing.", veg:true},
+          {n:"Blueberry Shake", d:"Simple, creamy & refreshing.", veg:true},
+          {n:"Lychee Shake", d:"Simple, creamy & refreshing.", veg:true},
+          {n:"Pomegranate Shake", d:"Simple, creamy & refreshing.", veg:true},
+        ]
+      },
+      {
+        name: "Premium Shakes",
+        items: [
+          {n:"Nutella", d:"Thick, creamy, crafted with rich flavours.", veg:true},
+          {n:"Biscoff", d:"Thick, creamy, crafted with rich flavours.", veg:true},
+          {n:"Brownie", d:"Thick, creamy, crafted with rich flavours.", veg:true},
+          {n:"Kit Kat", d:"Thick, creamy, crafted with rich flavours.", veg:true},
+          {n:"Oreo", d:"Thick, creamy, crafted with rich flavours.", veg:true},
+          {n:"Snickers", d:"Thick, creamy, crafted with rich flavours.", veg:true},
+          {n:"Nutty Peanut", d:"Thick, creamy, crafted with rich flavours.", veg:true},
+          {n:"Dates", d:"Thick, creamy, crafted with rich flavours.", veg:true},
+          {n:"Cold Coffee", d:"Thick, creamy, crafted with rich flavours.", veg:true},
+          {n:"Cold Horlicks", d:"Thick, creamy, crafted with rich flavours.", veg:true},
+          {n:"Cold Boost", d:"Thick, creamy, crafted with rich flavours.", veg:true},
+          {n:"Cold Milo", d:"Thick, creamy, crafted with rich flavours.", veg:true},
+        ]
+      },
+      {
+        name: "Mojitos",
+        items: [
+          {n:"Lime & Mint", d:"A refreshing blend of citrus and fizz, perfectly balanced to cool you down.", veg:true},
+          {n:"Strawberry Mojito", d:"A refreshing blend of citrus and fizz.", veg:true},
+          {n:"Mango Mojito", d:"A refreshing blend of citrus and fizz.", veg:true},
+          {n:"Lychee Mojito", d:"A refreshing blend of citrus and fizz.", veg:true},
+          {n:"Blue Berry Mojito", d:"A refreshing blend of citrus and fizz.", veg:true},
+          {n:"Water Melon", d:"A refreshing blend of citrus and fizz.", veg:true},
+          {n:"Green Apple", d:"A refreshing blend of citrus and fizz.", veg:true},
+          {n:"Kiwi", d:"A refreshing blend of citrus and fizz.", veg:true},
+          {n:"Black Currant", d:"A refreshing blend of citrus and fizz.", veg:true},
+          {n:"Blue Curacao", d:"A refreshing blend of citrus and fizz.", veg:true},
+          {n:"Bubblegum", d:"A refreshing blend of citrus and fizz.", veg:true},
+          {n:"Nannari Lemonade", d:"A refreshing blend of citrus and fizz.", veg:true},
+          {n:"Lime Soda — Salt", d:"A refreshing blend of citrus and fizz.", veg:true},
+          {n:"Lime Soda — Sweet", d:"A refreshing blend of citrus and fizz.", veg:true},
+        ]
+      },
+    ]
+  },
+  bites: {
+    label: "Bites",
+    groups: [
+      {
+        name: "Finger Foods",
+        items: [
+          {n:"Cheesy Fries", d:"Crispy golden fries topped with rich homemade cheese sauce.", veg:true},
+          {n:"Chilli Cheese Herb Toast (8 pcs)", d:"Golden toasted bread layered with cheese, chilli and herbs.", veg:true},
+          {n:"Peri Peri Fries", d:"", veg:true},
+          {n:"Salted Fries", d:"", veg:true},
+          {n:"Veg Cheese Balls (6 pcs)", d:"Crispy fried balls filled with gooey melted cheese.", veg:true},
+        ]
+      },
+      {
+        name: "Non-Veg Starters",
+        items: [
+          {n:"BBQ Chicken Winglet (5 pcs)", d:"Tender winglets glazed with bold BBQ sauce.", veg:false},
+          {n:"Chicken Cheese Balls (5 pcs)", d:"Crispy golden balls filled with juicy melted cheese.", veg:false},
+          {n:"Chicken Pops (15 pcs)", d:"Minced chicken seasoned with our signature spices, fried to perfection.", veg:false},
+          {n:"Crispy Fried Strips (5 pcs)", d:"Crispy, golden fried strips with a juicy centre.", veg:false},
+          {n:"Crispy Fried Wings (5 pcs)", d:"Crispy, juicy & full of flavour.", veg:false},
+          {n:"Herb Dusted Finger Chicken (6 pcs)", d:"Crispy chicken fingers tossed in aromatic herbs.", veg:false},
+          {n:"Sweet Chilly Chicken Winglet (5 pcs)", d:"Juicy wings tossed in a sweet and spicy chilli glaze.", veg:false},
+        ]
+      },
+      {
+        name: "Maggi",
+        items: [
+          {n:"Cheese Maggi", d:"", veg:true},
+          {n:"Paneer Maggi", d:"", veg:true},
+          {n:"Plain Maggi", d:"", veg:true},
+          {n:"Egg Maggi", d:"", veg:false},
+          {n:"Chicken Maggi", d:"", veg:false},
+          {n:"Chicken Cheese Maggi", d:"", veg:false},
+          {n:"Sausage Loaded Maggi", d:"", veg:false},
+        ]
+      },
+      {
+        name: "Bread Omelette",
+        items: [
+          {n:"Plain Bread Omelette", d:"", veg:false},
+          {n:"Cheese Bread Omelette", d:"", veg:false},
+          {n:"Chicken Bread Omelette", d:"", veg:false},
+          {n:"Chicken Cheese Bread Omelette", d:"", veg:false},
+          {n:"Sausage Loaded Bread Omelette", d:"", veg:false},
+        ]
+      },
+      {
+        name: "Momos & More",
+        items: [
+          {n:"Paneer Momos", d:"", veg:true},
+          {n:"Pan Tossed Paneer Momos", d:"", veg:true},
+          {n:"Chicken Momos", d:"", veg:false},
+          {n:"Pan Tossed Chicken Momos", d:"", veg:false},
+        ]
+      },
+    ]
+  },
+  mains: {
+    label: "Mains",
+    groups: [
+      {
+        name: "Wraps & Folds",
+        items: [
+          {n:"Bombay Style Paneer Wrap", d:"Desi street-style cooked paneer, perfectly wrapped.", veg:true},
+          {n:"Chilli Cheese Mushroom Wrap", d:"Juicy mushrooms tossed with chilli & gooey cheese.", veg:true},
+          {n:"Grilled Paneer Wrap", d:"Perfectly cooked paneer with crunchy veg fillings.", veg:true},
+          {n:"Bombay Style Chicken Wrap", d:"A true street-style wrap with a desi kick.", veg:false},
+          {n:"Cheese Jalapeno Prawn Wrap", d:"Creamy, spicy, seafood perfection.", veg:false},
+          {n:"Chettinad Chicken Wrap", d:"A fiery South Indian wrap with a peppery kick.", veg:false},
+          {n:"Crispy Chicken Wrap", d:"Crispy chicken with fresh lettuce and onion in a soft tortilla.", veg:false},
+          {n:"Grilled Chicken Wrap", d:"Grilled, juicy and perfectly wrapped.", veg:false},
+          {n:"Grilled Sausage Wrap", d:"Smoky, juicy and perfectly wrapped.", veg:false},
+          {n:"Grilled Tandoori Prawn Wrap", d:"Smoky tandoori flavours in every bite.", veg:false},
+        ]
+      },
+      {
+        name: "Burgers & Hot Dogs",
+        items: [
+          {n:"Paneer Patty Burger", d:"", veg:true},
+          {n:"Veg Patty Burger", d:"", veg:true},
+          {n:"Desi Paneer Tikka Hotdog", d:"Cottage cheese cooked in an Indian-style masala.", veg:true},
+          {n:"Pickled & Sauteed Mushroom Hotdog", d:"Sauteed mushrooms with spicy pickled jalapeños.", veg:true},
+          {n:"Classic Chicken Burger", d:"Grilled and layered with veggies & cheese on a soft bun.", veg:false},
+          {n:"Crispy Chicken Burger", d:"Crispy chicken layered with lettuce and pickles.", veg:false},
+          {n:"Crispy Glazed Chicken Burger", d:"Crispy chicken glazed with in-house tangy sauce.", veg:false},
+          {n:"Double Down Chicken Burger", d:"Grilled and crispy chicken layered with lettuce and cheese.", veg:false},
+          {n:"Hot Panko Coated Chicken Burger", d:"A crispy panko-coated chicken patty with in-house mayo.", veg:false},
+          {n:"Le Smash Burger", d:"Juicy smashed patty with lettuce, pickles, onions and house mayo.", veg:false},
+          {n:"Nashville Fried Chicken Burger", d:"Crispy fried chicken tossed in a spicy Nashville sauce.", veg:false},
+          {n:"Desi Chicken Tikka Hotdog", d:"Slow-cooked chicken stuffed with desi Indian masala.", veg:false},
+          {n:"Keema Curry Hotdog", d:"Minced chicken blended with desi Indian masala.", veg:false},
+          {n:"Smoky Grilled Sausage Hotdog", d:"Chopped, slow-cooked sausage stuffed into the hotdog bread.", veg:false},
+        ]
+      },
+      {
+        name: "Creamy Club Sandwiches",
+        items: [
+          {n:"Veg Club Sandwich", d:"Triple-layered, stacked with fresh vegetables.", veg:true},
+          {n:"Corn & Cheese Club Sandwich", d:"Triple-layered, stacked with fresh vegetables.", veg:true},
+          {n:"Mushroom Club Sandwich", d:"Triple-layered, stacked with fresh vegetables.", veg:true},
+          {n:"Paneer Club Sandwich", d:"Triple-layered, stacked with fresh vegetables.", veg:true},
+          {n:"Chicken Club Sandwich", d:"Triple-layered, stacked with fresh vegetables and chicken.", veg:false},
+          {n:"Prawn Club Sandwich", d:"Triple-layered, stacked with fresh vegetables and prawn.", veg:false},
+          {n:"Tuna Club Sandwich", d:"Triple-layered, stacked with fresh vegetables and tuna.", veg:false},
+        ]
+      },
+      {
+        name: "Creamy Pastas",
+        items: [
+          {n:"Veg Pink Sauce Pasta", d:"", veg:true},
+          {n:"Veg Red Sauce Pasta — Arrabiata", d:"", veg:true},
+          {n:"Veg White Sauce Pasta — Alfredo", d:"", veg:true},
+          {n:"Chicken Bolognese Pasta", d:"", veg:false},
+          {n:"Chicken Pink Sauce Pasta", d:"", veg:false},
+          {n:"Chicken Red Sauce Pasta — Arrabiata", d:"", veg:false},
+          {n:"Chicken White Sauce Pasta — Alfredo", d:"", veg:false},
+          {n:"Prawn Pink Sauce Pasta", d:"", veg:false},
+          {n:"Prawn Red Sauce Pasta — Arrabiata", d:"", veg:false},
+          {n:"Prawn White Sauce Pasta — Alfredo", d:"", veg:false},
+        ]
+      },
+      {
+        name: "Loaded Fries & Lays",
+        items: [
+          {n:"Bombay Style Paneer Loaded", d:"", veg:true},
+          {n:"Crispy Mushroom Loaded", d:"", veg:true},
+          {n:"Grilled Paneer Loaded", d:"", veg:true},
+          {n:"Bombay Style Loaded", d:"Grilled chicken cooked with desi Indian masala.", veg:false},
+          {n:"Crispy Chicken Loaded", d:"Hand-dusted crispy chicken with crunchy iceberg & veggies.", veg:false},
+          {n:"Crispy Prawn Loaded", d:"Fried crispy prawn mixed with veggies and house sauces.", veg:false},
+          {n:"Grilled Chicken Loaded", d:"Pan-grilled chicken with veggies and house sauce.", veg:false},
+          {n:"Sausage Loaded", d:"Chicken sausage sliced and tossed in peri peri seasoning.", veg:false},
+        ]
+      },
+      {
+        name: "Salads",
+        items: [
+          {n:"Garden Fresh Veggies Salad", d:"With honey mustard dressing.", veg:true},
+          {n:"Grilled Chicken & Veggies", d:"With mayo dressing.", veg:false},
+          {n:"Veggies & Chicken", d:"With honey mustard dressing.", veg:false},
+        ]
+      },
+    ]
+  },
+  sweet: {
+    label: "Sweet & Combos",
+    groups: [
+      {
+        name: "Desserts",
+        items: [
+          {n:"Classic Brownie", d:"", veg:true},
+          {n:"Double Choco Brownie", d:"", veg:true},
+          {n:"Nutella Brownie", d:"", veg:true},
+          {n:"Biscoff Brownie", d:"", veg:true},
+          {n:"Choice Of Ice Cream", d:"", veg:true},
+        ]
+      },
+      {
+        name: "Dee's One Meal Combo",
+        items: [
+          {n:"Club Sandwich + Fries + Mojito", d:"", veg:true},
+          {n:"Grilled Wrap + Fries + Mojito", d:"", veg:true},
+          {n:"Momo + Fries + Mojito", d:"", veg:true},
+          {n:"Smash Burger + Fries + Mojito", d:"", veg:true},
+        ]
+      },
+    ]
+  }
+};
+
+/* ===================== MENU RENDER ===================== */
+const tabsEl = document.getElementById('menu-tabs');
+const groupsEl = document.getElementById('menu-groups');
+const tabKeys = Object.keys(MENU);
+
+function renderTabs(active){
+  tabsEl.innerHTML = tabKeys.map(k =>
+    `<button class="menu-tab${k===active?' active':''}" data-tab="${k}" role="tab" aria-selected="${k===active}">${MENU[k].label}</button>`
+  ).join('');
+  tabsEl.querySelectorAll('.menu-tab').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      renderTabs(btn.dataset.tab);
+      renderGroups(btn.dataset.tab);
+    });
+  });
+}
+
+function renderGroups(active){
+  const data = MENU[active];
+  groupsEl.innerHTML = data.groups.map(g => `
+    <div class="menu-group">
+      <div class="menu-group-head">
+        <h3>${g.name}</h3>
+        <span class="count mono">${g.items.length} item${g.items.length>1?'s':''}</span>
+      </div>
+      <div class="menu-items">
+        ${g.items.map(it => `
+          <div class="menu-item">
+            <span class="veg-dot${it.veg?'':' nonveg'}" aria-hidden="true"></span>
+            <div class="menu-item-text">
+              <h4>${it.n}</h4>
+              ${it.d ? `<p>${it.d}</p>` : ''}
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `).join('');
+}
+
+renderTabs('drinks');
+renderGroups('drinks');
+
+/* ===================== OPEN / CLOSED STATUS ===================== */
+function updateOpenStatus(){
+  const now = new Date();
+  const hour = now.getHours();
+  const isOpen = hour >= 13 && hour < 22;
+  const statusChip = document.getElementById('open-status');
+  const badgeText = document.getElementById('open-badge-text');
+  if(statusChip){
+    statusChip.textContent = isOpen ? 'Open Now · till 10pm' : 'Closed · Opens 1pm';
+  }
+  if(badgeText){
+    badgeText.textContent = isOpen ? 'Open Now · 1 PM – 10 PM' : 'Closed Now · Opens 1 PM';
+  }
+}
+updateOpenStatus();
+</script>
+</body>
+</html>
